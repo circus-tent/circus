@@ -41,7 +41,13 @@ allow you to follow more easily):
         #   By default, commands are set to waiting = False
         waiting = True
 
-        # options
+        # options defines CLI options accepted by the command (e.g. via circusctl).
+        # Each entry is a 4-tuple: (short_name, long_name, default_value, description)
+        # - short_name: single-letter flag (or '' for none)
+        # - long_name: long flag name (passed as a keyword arg to message())
+        # - default_value: default value (also determines the expected type)
+        # - description: help text shown in CLI usage
+        # Commands that support --waiting can include Command.waiting_options.
         options = [('', 'optname', default_value, 'description')]
 
         properties = ['foo', 'bar']
